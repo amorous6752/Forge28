@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>28-Day Military Workout Program — Train Like It Matters</title>
+<meta name="description" content="A 28-day structured training program inspired by military conditioning. No gym required. Build strength, discipline, and endurance in four weeks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14181A;
+    --charcoal:#1E2528;
+    --olive:#4A5A3F;
+    --olive-deep:#38452F;
+    --sand:#F4F2EC;
+    --sand2:#E9E6DD;
+    --accent:#D96B2C;
+    --accent-deep:#B04F1B;
+    --muted-dark:#9AA39C;
+    --muted-light:#5C6660;
+    --line:rgba(255,255,255,0.12);
+    --line-light:rgba(20,24,26,0.12);
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',sans-serif; background:var(--sand); color:var(--ink); line-height:1.55; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+  .display{font-family:'Oswald',sans-serif; text-transform:uppercase; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{text-decoration:none; color:inherit;}
+  ul{list-style:none;}
+  .container{max-width:1180px; margin:0 auto; padding:0 24px;}
+  :focus-visible{outline:3px solid var(--accent); outline-offset:3px;}
+  svg{display:block;}
+  @media (prefers-reduced-motion: reduce){ *{animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important;} }
+
+  /* NAV */
+  .nav{position:sticky; top:0; z-index:100; background:rgba(244,242,236,0.9); backdrop-filter:blur(14px); border-bottom:1px solid var(--line-light);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Oswald',sans-serif; font-weight:700; font-size:19px; text-transform:uppercase; letter-spacing:.02em;}
+  .logo-mark{width:30px; height:30px; background:var(--accent); position:relative; transform:rotate(45deg);}
+  .nav-links{display:flex; align-items:center; gap:30px; font-size:14.5px; font-weight:600; color:var(--muted-light);}
+  .nav-links a:hover{color:var(--ink);}
+  .nav-cta{background:var(--ink); color:var(--sand); padding:12px 22px; font-size:13.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; transition:background .25s;}
+  .nav-cta:hover{background:var(--accent);}
+  .menu-btn{display:none; background:none; border:none; cursor:pointer; padding:8px;}
+  .menu-btn span{display:block; width:22px; height:2px; background:var(--ink); margin:5px 0;}
+  @media (max-width:900px){
+    .nav-links{position:fixed; top:76px; left:0; right:0; background:var(--sand); flex-direction:column; align-items:flex-start; padding:24px; gap:18px; border-bottom:1px solid var(--line-light); transform:translateY(-130%); transition:transform .35s var(--ease);}
+    .nav-links.open{transform:translateY(0);}
+    .menu-btn{display:block;}
+  }
+
+  /* HERO */
+  .hero{background:var(--ink); color:var(--sand); position:relative; padding:70px 0 0; overflow:hidden;}
+  .hero-top{display:grid; grid-template-columns:1.3fr 1fr; gap:50px; padding-bottom:56px; position:relative; z-index:1;}
+  @media (max-width:960px){ .hero-top{grid-template-columns:1fr; gap:30px;} }
+  .kicker{font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); display:flex; align-items:center; gap:10px; margin-bottom:26px;}
+  .kicker::before{content:""; width:26px; height:1px; background:var(--accent);}
+  .hero h1{font-size:clamp(2.6rem,6.2vw,4.8rem); line-height:0.98; font-weight:700; margin-bottom:24px;}
+  .hero h1 .accent{color:var(--accent);}
+  .hero-right p{font-size:17px; color:var(--muted-dark); margin-bottom:28px; max-width:400px;}
+  .hero-ctas{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{padding:16px 30px; font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:.03em; display:inline-flex; align-items:center; gap:9px; transition:all .25s var(--ease); border:none; cursor:pointer;}
+  .btn-primary{background:var(--accent); color:#fff;}
+  .btn-primary:hover{background:var(--accent-deep); transform:translateY(-2px);}
+  .btn-outline-light{background:transparent; color:var(--sand); border:1px solid var(--line);}
+  .btn-outline-light:hover{border-color:var(--sand);}
+  .btn-outline-dark{background:transparent; color:var(--ink); border:1px solid var(--line-light);}
+  .btn-outline-dark:hover{border-color:var(--ink);}
+
+  .hero-microcopy{display:flex; align-items:center; gap:10px; font-size:13px; color:var(--muted-dark); font-weight:500; margin-top:22px;}
+
+  /* progress bar strip - signature element: 28 day tracker */
+  .day-strip{position:relative; border-top:1px solid var(--line); padding:26px 0 30px; z-index:1;}
+  .day-track{display:flex; gap:4px;}
+  .day-cell{flex:1; height:34px; background:rgba(255,255,255,0.08); position:relative;}
+  .day-cell.week-end{margin-right:10px;}
+  .day-cell.active{background:var(--accent);}
+  .day-labels{display:flex; justify-content:space-between; padding-top:12px; font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--muted-dark); letter-spacing:.04em;}
+
+  /* TRUST */
+  .trust{background:var(--sand2); border-bottom:1px solid var(--line-light);}
+  .trust-inner{display:flex; flex-wrap:wrap; gap:0; justify-content:space-between; padding:24px 0;}
+  .trust-item{font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.02em; color:var(--muted-light); padding:6px 22px; border-left:1px solid var(--line-light);}
+  .trust-item:first-child{border-left:none; padding-left:0;}
+  @media (max-width:760px){ .trust-item{border-left:none; padding:6px 0; width:50%;} }
+
+  section{padding:104px 0;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent-deep); display:flex; align-items:center; gap:10px; margin-bottom:22px;}
+  .eyebrow::before{content:""; width:26px; height:1px; background:var(--accent-deep);}
+  .eyebrow.on-dark{color:var(--accent);}
+  .eyebrow.on-dark::before{background:var(--accent);}
+  .section-head{max-width:640px; margin-bottom:60px;}
+  .section-head h2{font-size:clamp(2rem,3.6vw,2.8rem); font-weight:700; margin-bottom:16px;}
+  .section-head p{color:var(--muted-light); font-size:16.5px;}
+
+  /* WHAT IS section - editorial */
+  .what-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  @media (max-width:900px){ .what-grid{grid-template-columns:1fr;} }
+  .what-grid p{color:var(--muted-light); font-size:16px; margin-bottom:18px;}
+  .phase-list{display:flex; flex-direction:column; gap:0;}
+  .phase-row{display:flex; gap:20px; padding:20px 0; border-top:1px solid var(--line-light); align-items:baseline;}
+  .phase-row:last-child{border-bottom:1px solid var(--line-light);}
+  .phase-num{font-family:'Oswald',sans-serif; font-weight:700; font-size:22px; color:var(--accent); min-width:70px;}
+  .phase-row h4{font-size:15.5px; font-weight:700; text-transform:uppercase; margin-bottom:4px;}
+  .phase-row span.small{font-size:13.5px; color:var(--muted-light);}
+
+  /* BENEFITS - dark grid */
+  .benefits-section{background:var(--ink); color:var(--sand);}
+  .benefits-section .section-head p{color:var(--muted-dark);}
+  .benefits-list{display:grid; grid-template-columns:repeat(2,1fr); gap:1px; background:var(--line);}
+  @media (max-width:760px){ .benefits-list{grid-template-columns:1fr;} }
+  .benefit-item{background:var(--ink); padding:34px 32px;}
+  .benefit-tag{font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin-bottom:12px; display:block;}
+  .benefit-item h3{font-family:'Oswald',sans-serif; font-size:19px; font-weight:600; text-transform:uppercase; margin-bottom:10px;}
+  .benefit-item p{color:var(--muted-dark); font-size:14.5px;}
+
+  /* PROGRAM PREVIEW - week cards */
+  .week-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  @media (max-width:900px){ .week-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:560px){ .week-grid{grid-template-columns:1fr;} }
+  .week-card{background:var(--sand2); border:1px solid var(--line-light); padding:26px 22px;}
+  .week-card .wk{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--accent-deep); margin-bottom:10px; text-transform:uppercase; letter-spacing:.06em;}
+  .week-card h4{font-family:'Oswald',sans-serif; font-size:18px; text-transform:uppercase; margin-bottom:10px;}
+  .week-card p{font-size:13.5px; color:var(--muted-light);}
+
+  /* TESTIMONIALS */
+  .quotes-section{background:var(--sand2);}
+  .quote-row{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line-light); border:1px solid var(--line-light);}
+  @media (max-width:860px){ .quote-row{grid-template-columns:1fr;} }
+  .quote-card{background:var(--sand); padding:32px;}
+  .quote-mark{font-family:'Oswald',sans-serif; font-size:46px; color:var(--accent); line-height:.5; display:block; margin-bottom:14px;}
+  .quote-card p.q{font-size:15px; margin-bottom:20px;}
+  .quote-attr{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--muted-light); letter-spacing:.03em; text-transform:uppercase;}
+  .quote-disclaimer{text-align:center; font-size:12px; color:var(--muted-light); margin-top:24px; opacity:.8;}
+
+  /* FAQ */
+  .faq-list{max-width:760px;}
+  .faq-item{border-bottom:1px solid var(--line-light);}
+  .faq-q{width:100%; text-align:left; background:none; border:none; padding:24px 0; display:flex; justify-content:space-between; align-items:center; font-family:'Oswald',sans-serif; font-size:17px; font-weight:600; text-transform:uppercase; cursor:pointer; gap:20px; color:var(--ink);}
+  .faq-q .plus{flex-shrink:0; width:24px; height:24px; position:relative; transition:transform .3s var(--ease);}
+  .faq-q .plus::before,.faq-q .plus::after{content:""; position:absolute; background:var(--ink); top:50%; left:50%; transform:translate(-50%,-50%);}
+  .faq-q .plus::before{width:14px; height:1.5px;}
+  .faq-q .plus::after{width:1.5px; height:14px; transition:opacity .2s;}
+  .faq-item.open .plus{transform:rotate(180deg);}
+  .faq-item.open .plus::after{opacity:0;}
+  .faq-a{max-height:0; overflow:hidden; transition:max-height .35s var(--ease);}
+  .faq-a p{padding-bottom:24px; color:var(--muted-light); font-size:14.5px; max-width:620px;}
+
+  /* FINAL CTA */
+  .final-cta{background:var(--ink); color:var(--sand); text-align:center;}
+  .final-cta h2{font-size:clamp(2.1rem,4vw,3.1rem); font-weight:700; margin-bottom:18px;}
+  .final-cta p{color:var(--muted-dark); max-width:480px; margin:0 auto 30px; font-size:16px;}
+  .final-cta .guarantee{display:inline-flex; align-items:center; gap:8px; font-size:12px; color:var(--muted-dark); margin-top:22px; font-family:'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.04em;}
+
+  footer{background:var(--sand2); padding:48px 0 30px; border-top:1px solid var(--line-light);}
+  .footer-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:26px; margin-bottom:26px;}
+  .footer-links{display:flex; gap:22px; font-size:13.5px; color:var(--muted-light); flex-wrap:wrap; font-weight:600; text-transform:uppercase;}
+  .footer-links a:hover{color:var(--ink);}
+  .disclaimer{font-size:12px; color:var(--muted-light); line-height:1.6; max-width:900px; opacity:.85;}
+
+  .sticky-cta{display:none; position:fixed; bottom:0; left:0; right:0; z-index:90; background:var(--ink); padding:12px 16px; box-shadow:0 -8px 24px rgba(0,0,0,0.3);}
+  @media (max-width:700px){ .sticky-cta{display:block;} body{padding-bottom:70px;} }
+  .sticky-cta .btn{width:100%; justify-content:center; padding:14px;}
+
+  .reveal{opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo"><span class="logo-mark"></span>FORGE28</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#benefits">Benefits</a></li>
+      <li><a href="#program">Program</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="https://www.wellfiteats.com/28-day-military-workout-plan#aff=adesua67" class="nav-cta">Start Day 1</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-top">
+      <div>
+        <span class="kicker">28-Day Training Program · E-Book</span>
+        <h1 class="display">Four weeks.<br>Zero excuses.<br><span class="accent">One standard.</span></h1>
+      </div>
+      <div class="hero-right" style="align-self:end;">
+        <p>A structured 28-day training program built on military-style conditioning principles — no gym, no equipment, no guesswork. Just a plan and the discipline to follow it.</p>
+        <div class="hero-ctas">
+          <a href="https://www.wellfiteats.com/28-day-military-workout-plan#aff=adesua67" class="btn btn-primary">Start Your 28 Days →</a>
+          <a href="#program" class="btn btn-outline-light">See the Program</a>
+        </div>
+        <div class="hero-microcopy">Instant digital download · Follow along at your own pace</div>
+      </div>
+    </div>
+  </div>
+  <div class="day-strip">
+    <div class="container">
+      <div class="day-track" id="dayTrack"></div>
+      <div class="day-labels">
+        <span class="mono">WEEK 1</span>
+        <span class="mono">WEEK 2</span>
+        <span class="mono">WEEK 3</span>
+        <span class="mono">WEEK 4</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="container trust-inner">
+    <span class="trust-item">Structured 28-day plan</span>
+    <span class="trust-item">No equipment required</span>
+    <span class="trust-item">Beginner to intermediate</span>
+    <span class="trust-item">Instant e-book download</span>
+  </div>
+</div>
+
+<section id="what">
+  <div class="container what-grid reveal">
+    <div>
+      <span class="eyebrow">What's Inside</span>
+      <h2 class="display" style="font-size:clamp(2rem,3.4vw,2.6rem); margin-bottom:18px;">A program built in phases, not random workouts</h2>
+      <p>Military-style conditioning isn't about random hard workouts — it's about progressive structure: building a base, adding intensity, testing it, then holding the standard. This e-book lays out exactly what to do, every day, for 28 days.</p>
+      <p>Each day includes clear instructions, rep/time targets, and rest guidance — so you're never guessing what "today's workout" is supposed to be.</p>
+    </div>
+    <div class="phase-list">
+      <div class="phase-row">
+        <span class="phase-num display">01</span>
+        <div><h4>Foundation</h4><span class="small">Days 1–7 · Building baseline strength and conditioning</span></div>
+      </div>
+      <div class="phase-row">
+        <span class="phase-num display">02</span>
+        <div><h4>Build</h4><span class="small">Days 8–14 · Increasing volume and intensity</span></div>
+      </div>
+      <div class="phase-row">
+        <span class="phase-num display">03</span>
+        <div><h4>Push</h4><span class="small">Days 15–21 · Peak-week style conditioning circuits</span></div>
+      </div>
+      <div class="phase-row">
+        <span class="phase-num display">04</span>
+        <div><h4>Hold the Standard</h4><span class="small">Days 22–28 · Testing and reinforcing what you've built</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="benefits-section" id="benefits">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow on-dark">Why This Program</span>
+      <h2 class="display" style="font-size:clamp(2rem,3.6vw,2.8rem);">Built for consistency, not chaos</h2>
+      <p>No fads, no equipment excuses, no ambiguity about what to do today.</p>
+    </div>
+  </div>
+  <div class="benefits-list reveal">
+    <div class="benefit-item"><span class="benefit-tag">Structure</span><h3>Day-by-Day Plan</h3><p>Every one of the 28 days is mapped out in advance — open the book, do the work, move on.</p></div>
+    <div class="benefit-item"><span class="benefit-tag">Access</span><h3>No Equipment Needed</h3><p>Every workout uses bodyweight movements you can do at home, outside, or on the road.</p></div>
+    <div class="benefit-item"><span class="benefit-tag">Progression</span><h3>Built to Scale</h3><p>Intensity increases week over week so your body is never caught off guard.</p></div>
+    <div class="benefit-item"><span class="benefit-tag">Mindset</span><h3>Discipline Over Motivation</h3><p>The plan is designed so you don't need to feel motivated — you just need to follow it.</p></div>
+  </div>
+</section>
+
+<section id="program">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">The Program</span>
+      <h2 class="display" style="font-size:clamp(2rem,3.6vw,2.8rem);">Four weeks, mapped out</h2>
+      <p>A preview of what each week is built around.</p>
+    </div>
+    <div class="week-grid reveal">
+      <div class="week-card"><div class="wk">Week 01</div><h4>Foundation</h4><p>Baseline conditioning circuits and movement patterns to prep your body for the weeks ahead.</p></div>
+      <div class="week-card"><div class="wk">Week 02</div><h4>Build</h4><p>Increased volume and new movement combinations to build real work capacity.</p></div>
+      <div class="week-card"><div class="wk">Week 03</div><h4>Push</h4><p>Peak-intensity circuits designed to challenge your conditioning ceiling.</p></div>
+      <div class="week-card"><div class="wk">Week 04</div><h4>Hold</h4><p>Reinforcement week — proving to yourself you can hold the standard you built.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quotes-section" id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Reader Results</span>
+      <h2 class="display" style="font-size:clamp(2rem,3.6vw,2.8rem);">What readers are saying</h2>
+    </div>
+    <div class="quote-row reveal">
+      <div class="quote-card"><span class="quote-mark">"</span><p class="q">Having every day already planned out removed all the guesswork. I just showed up and did the work.</p><span class="quote-attr">D.R. — Sample Review</span></div>
+      <div class="quote-card"><span class="quote-mark">"</span><p class="q">No equipment needed made this actually doable with my schedule. The structure kept me consistent.</p><span class="quote-attr">K.S. — Sample Review</span></div>
+      <div class="quote-card"><span class="quote-mark">"</span><p class="q">By week 3 I could genuinely feel the difference from week 1. The progression is well thought out.</p><span class="quote-attr">M.P. — Sample Review</span></div>
+    </div>
+    <p class="quote-disclaimer">⚠ Placeholder content — replace with real, verifiable reader reviews before this page goes live.</p>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Common Questions</span>
+      <h2 class="display" style="font-size:clamp(2rem,3.6vw,2.8rem);">Frequently asked questions</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item reveal"><button class="faq-q">Do I need any equipment?<span class="plus"></span></button><div class="faq-a"><p>No. Every workout in the program uses bodyweight movements, so you can train at home, outside, or while traveling.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Is this suitable for beginners?<span class="plus"></span></button><div class="faq-a"><p>The program is built to scale — Week 1 establishes a foundation before intensity increases, so it's accessible to beginners willing to put in consistent effort.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">How much time do I need each day?<span class="plus"></span></button><div class="faq-a"><p>Most daily sessions are designed to fit within a typical home workout window; exact time varies by day and phase, as laid out in the e-book.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">What format is the program delivered in?<span class="plus"></span></button><div class="faq-a"><p>It's a digital e-book, available as an instant download after purchase.</p></div></div>
+      <div class="faq-item reveal"><button class="faq-q">Should I check with a doctor first?<span class="plus"></span></button><div class="faq-a"><p>As with any new exercise program, especially one with increasing intensity, it's a good idea to check with your doctor first if you have any health conditions or concerns.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta" id="contact">
+  <div class="container reveal">
+    <h2 class="display">28 days. One decision.</h2>
+    <p>The plan is already built. All that's left is Day 1.</p>
+    <a href="https://www.wellfiteats.com/28-day-military-workout-plan#aff=adesua67" class="btn btn-primary">Start Your 28 Days →</a>
+    <div class="guarantee">Instant download · Follow along at your own pace</div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <a href="#" class="logo"><span class="logo-mark"></span>FORGE28</a>
+      <div class="footer-links">
+        <a href="#home">Home</a><a href="#benefits">Benefits</a><a href="#program">Program</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+    <p class="disclaimer">Consult your physician before beginning any new exercise program, particularly if you have a pre-existing medical condition, injury, or are new to physical training. Results vary based on individual effort, consistency, and starting fitness level. This page may contain an affiliate link; we may earn a commission from qualifying purchases at no additional cost to you.</p>
+  </div>
+</footer>
+
+<div class="sticky-cta">
+  <a href="https://www.wellfiteats.com/28-day-military-workout-plan#aff=adesua67" class="btn btn-primary">Start Your 28 Days →</a>
+</div>
+
+<script>
+  const menuBtn=document.getElementById('menuBtn'), navLinks=document.getElementById('navLinks');
+  menuBtn.addEventListener('click',()=>{navLinks.classList.toggle('open'); menuBtn.setAttribute('aria-expanded',navLinks.classList.contains('open'));});
+  navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navLinks.classList.remove('open')));
+
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q=item.querySelector('.faq-q'), a=item.querySelector('.faq-a');
+    q.addEventListener('click',()=>{
+      const isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(el=>{el.classList.remove('open'); el.querySelector('.faq-a').style.maxHeight=null;});
+      if(!isOpen){item.classList.add('open'); a.style.maxHeight=a.scrollHeight+'px';}
+    });
+  });
+
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // build 28-day tracker strip, grouped into 4 weeks of 7
+  const track = document.getElementById('dayTrack');
+  for(let i=0;i<28;i++){
+    const cell = document.createElement('div');
+    cell.className = 'day-cell' + (i < 6 ? ' active' : '') + ((i+1)%7===0 ? ' week-end' : '');
+    track.appendChild(cell);
+  }
+</script>
+
+</body>
+</html>
